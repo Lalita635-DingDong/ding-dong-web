@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111b2b">
+  <meta name="description" content="Ding Dong: un timbre digital para conectar visitantes y residentes desde cualquier navegador.">
+  <title>Ding Dong — El timbre, reinventado</title>
+  <style>
+    :root {
+      --ink: #172235;
+      --night: #111b2b;
+      --night-2: #1b2a40;
+      --paper: #f5f2eb;
+      --white: #fffdf8;
+      --muted: #aab4c2;
+      --line: rgba(255,255,255,.14);
+      --orange: #ff7958;
+      --lime: #d7f36a;
+      --blue: #9bc9ef;
+      --shadow: 0 28px 70px rgba(9,18,31,.2);
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); }
+    a { color: inherit; }
+    .shell { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar { position: absolute; inset: 0 0 auto; z-index: 5; color: white; }
+    .nav { display:flex; align-items:center; justify-content:space-between; padding: 25px 0; }
+    .brand { display:flex; align-items:center; gap:11px; text-decoration:none; font-weight:850; letter-spacing:-.06em; font-size:1.25rem; }
+    .brand-mark { width:34px; height:34px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.35); border-radius:11px; color:var(--lime); font-size:19px; transform:rotate(-5deg); }
+    .nav-note { color:#c0c9d4; font-size:.78rem; letter-spacing:.13em; text-transform:uppercase; }
+    .hero { min-height: 760px; padding: 145px 0 95px; overflow:hidden; position:relative; color:white; background:
+      radial-gradient(ellipse at 75% 48%, rgba(80,128,160,.22), transparent 34%),
+      radial-gradient(ellipse at 20% 100%, rgba(255,121,88,.13), transparent 38%),
+      var(--night); }
+    .hero:before { content:""; position:absolute; inset:0; opacity:.16; pointer-events:none; background-image: radial-gradient(rgba(255,255,255,.5) .7px, transparent .7px); background-size:22px 22px; mask-image:linear-gradient(90deg, transparent, black 75%); }
+    .hero-grid { position:relative; display:grid; grid-template-columns: 1.02fr .98fr; gap:55px; align-items:center; }
+    .eyebrow { display:inline-flex; align-items:center; gap:10px; color:var(--lime); font-size:.76rem; text-transform:uppercase; letter-spacing:.17em; font-weight:800; }
+    .eyebrow:before { content:""; width:27px; height:1px; background:currentColor; }
+    h1 { font-size:clamp(3.8rem, 7.3vw, 6.8rem); line-height:.91; letter-spacing:-.085em; margin:24px 0 27px; max-width:650px; }
+    h1 span { color:var(--orange); }
+    .hero-copy { max-width:500px; color:#c1cad5; font-size:1.08rem; line-height:1.75; }
+    .hero-foot { display:flex; align-items:center; gap:14px; margin-top:35px; color:#e3e8ed; font-size:.86rem; }
+    .pulse { width:9px; height:9px; border-radius:50%; background:var(--lime); box-shadow:0 0 0 6px rgba(215,243,106,.12); }
+    .hero-art { min-height:470px; display:grid; place-items:center; position:relative; }
+    .orbit { position:absolute; width:430px; height:430px; border:1px solid rgba(255,255,255,.12); border-radius:50%; }
+    .orbit:before,.orbit:after { content:""; position:absolute; border:1px dashed rgba(255,255,255,.12); border-radius:50%; inset:34px; }
+    .orbit:after { inset:78px; }
+    .doorbell { width:250px; padding:23px 19px 25px; border-radius:31px; background:linear-gradient(145deg,#f4f1e9,#c9d0d1); box-shadow:0 35px 75px rgba(0,0,0,.45), inset 0 2px 2px white; position:relative; transform:rotate(4deg); z-index:1; }
+    .doorbell-top { display:flex; justify-content:space-between; align-items:center; color:#657080; font-size:.62rem; letter-spacing:.17em; font-weight:900; }
+    .lens { width:10px; height:10px; border-radius:50%; background:#273c52; box-shadow:inset 0 0 0 3px #63798b; }
+    .screen { margin:19px 0 17px; background:#17283d; border-radius:17px; padding:16px 14px 13px; color:white; box-shadow:inset 0 3px 9px rgba(0,0,0,.35); }
+    .screen-label { font-size:.55rem; letter-spacing:.15em; color:#9db0c1; text-transform:uppercase; }
+    .screen-name { font-size:1.18rem; font-weight:800; margin:8px 0 3px; letter-spacing:-.04em; }
+    .screen-status { font-size:.65rem; color:var(--lime); display:flex; align-items:center; gap:6px; }
+    .screen-status:before { content:""; width:5px; height:5px; border-radius:50%; background:var(--lime); }
+    .bell-button { margin:auto; width:83px; height:83px; border-radius:50%; display:grid; place-items:center; background:linear-gradient(145deg,#ff9478,#f45f48); border:7px solid #e4e1d9; box-shadow:0 7px 0 #b8b8b2, 0 13px 18px rgba(0,0,0,.18), inset 0 2px 5px rgba(255,255,255,.45); color:#fff; font-size:31px; }
+    .bell-caption { text-align:center; color:#697584; font-size:.58rem; letter-spacing:.16em; font-weight:900; margin-top:20px; }
+    .float-card { position:absolute; z-index:2; border:1px solid rgba(255,255,255,.15); background:rgba(29,45,66,.9); backdrop-filter:blur(12px); border-radius:15px; padding:13px 16px; box-shadow:0 15px 35px rgba(0,0,0,.2); }
+    .float-card small { display:block; color:#9eacbb; font-size:.61rem; text-transform:uppercase; letter-spacing:.12em; margin-bottom:5px; }
+    .float-card strong { font-size:.85rem; font-weight:750; }
+    .float-one { top:56px; right:-3px; transform:rotate(-4deg); }
+    .float-two { bottom:52px; left:-8px; transform:rotate(3deg); }
+    .float-icon { color:var(--lime); margin-right:7px; }
+    .ticker { background:var(--orange); color:#291d20; overflow:hidden; white-space:nowrap; padding:14px 0; font-size:.76rem; font-weight:900; letter-spacing:.16em; text-transform:uppercase; }
+    .ticker-track { display:flex; justify-content:space-around; gap:38px; }
+    .ticker span:after { content:"✳"; margin-left:38px; }
+    section { padding:105px 0; }
+    .section-kicker { color:#e66c51; font-size:.73rem; text-transform:uppercase; letter-spacing:.18em; font-weight:900; }
+    h2 { margin:15px 0 20px; font-size:clamp(2.5rem,5vw,4.6rem); letter-spacing:-.075em; line-height:.98; }
+    .intro { max-width:610px; color:#657080; font-size:1.05rem; line-height:1.8; }
+    .manifesto { display:grid; grid-template-columns:.9fr 1.1fr; gap:85px; align-items:start; }
+    .manifesto-note { border-left:2px solid var(--orange); padding:7px 0 7px 25px; color:#586476; font-size:1.2rem; line-height:1.65; margin-top:55px; }
+    .manifesto-note strong { color:var(--ink); }
+    .features { background:#e9e6de; }
+    .feature-head { display:flex; justify-content:space-between; gap:40px; align-items:end; margin-bottom:48px; }
+    .feature-head .intro { max-width:390px; margin-bottom:7px; }
+    .feature-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; }
+    .feature { min-height:265px; padding:28px; border-radius:19px; background:var(--white); position:relative; overflow:hidden; }
+    .feature:nth-child(2) { background:var(--night-2); color:white; }
+    .feature:nth-child(5) { background:#d9e9ed; }
+    .feature-no { color:#e66c51; font-size:.68rem; font-weight:900; letter-spacing:.15em; }
+    .feature-icon { width:47px; height:47px; display:grid; place-items:center; border:1px solid currentColor; border-radius:14px; margin:24px 0 20px; font-size:22px; }
+    .feature h3 { font-size:1.2rem; letter-spacing:-.04em; margin:0 0 10px; }
+    .feature p { margin:0; color:#788292; font-size:.9rem; line-height:1.65; max-width:290px; }
+    .feature:nth-child(2) p { color:#b8c3d0; }
+    .feature:after { content:""; position:absolute; width:115px; height:115px; border:1px solid rgba(23,34,53,.08); border-radius:50%; right:-45px; bottom:-54px; }
+    .feature:nth-child(2):after { border-color:rgba(255,255,255,.1); }
+    .flow { background:var(--night); color:white; }
+    .flow .section-kicker { color:var(--lime); }
+    .flow .intro { color:#aeb9c7; }
+    .flow-layout { display:grid; grid-template-columns:.8fr 1.2fr; gap:90px; align-items:center; }
+    .steps { border-top:1px solid var(--line); }
+    .step { display:grid; grid-template-columns:55px 1fr; gap:18px; padding:23px 0; border-bottom:1px solid var(--line); }
+    .step-num { color:var(--lime); font-size:.76rem; font-weight:900; padding-top:4px; }
+    .step h3 { margin:0 0 6px; font-size:1.06rem; }
+    .step p { margin:0; color:#aeb9c7; line-height:1.65; font-size:.9rem; }
+    .chat-visual { border:1px solid rgba(255,255,255,.16); border-radius:24px; padding:22px; background:linear-gradient(145deg,#1d2e45,#172437); box-shadow:var(--shadow); max-width:460px; justify-self:end; width:100%; }
+    .chat-head { display:flex; align-items:center; gap:11px; padding-bottom:17px; border-bottom:1px solid var(--line); }
+    .avatar { width:35px; height:35px; display:grid; place-items:center; border-radius:50%; background:var(--lime); color:#253044; font-weight:900; }
+    .chat-head strong { display:block; font-size:.85rem; }
+    .chat-head small { color:#9eacbb; font-size:.68rem; }
+    .bubble { max-width:83%; padding:12px 14px; border-radius:14px; margin-top:17px; font-size:.82rem; line-height:1.5; }
+    .bubble.visitor { background:#2b4058; color:#edf2f7; border-bottom-left-radius:4px; }
+    .bubble.resident { background:var(--lime); color:#243044; margin-left:auto; border-bottom-right-radius:4px; }
+    .chat-time { color:#93a2b4; font-size:.62rem; margin-top:6px; }
+    .chat-time.right { text-align:right; }
+    .typing { color:#9eacbb; font-size:.72rem; padding-top:19px; }
+    .typing i { display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--lime); margin-right:4px; }
+    .roles { background:var(--paper); }
+    .role-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; margin-top:42px; }
+    .role { border-top:3px solid var(--ink); padding:23px 18px 10px 0; }
+    .role:nth-child(2) { border-color:var(--orange); }
+    .role:nth-child(3) { border-color:#87b4d5; }
+    .role-label { color:#7d8794; font-size:.68rem; letter-spacing:.16em; font-weight:900; text-transform:uppercase; }
+    .role h3 { font-size:1.5rem; letter-spacing:-.05em; margin:14px 0 9px; }
+    .role p { color:#6e7886; font-size:.91rem; line-height:1.7; max-width:320px; }
+    .closing { padding:90px 0; background:#d9e9ed; }
+    .closing-inner { display:flex; justify-content:space-between; align-items:center; gap:40px; }
+    .closing h2 { max-width:700px; font-size:clamp(2.7rem,5.6vw,5rem); margin-bottom:0; }
+    .closing-mark { flex:0 0 115px; width:115px; height:115px; display:grid; place-items:center; border-radius:32px; background:var(--night); color:var(--lime); font-size:54px; transform:rotate(7deg); box-shadow:12px 12px 0 rgba(255,121,88,.8); }
+    footer { background:var(--night); color:white; padding:35px 0; }
+    .footer-inner { display:flex; align-items:center; justify-content:space-between; gap:25px; }
+    .footer-brand { font-weight:900; letter-spacing:-.05em; }
+    .footer-links { display:flex; flex-wrap:wrap; gap:24px; }
+    .footer-links a { color:#c1cad5; text-decoration:none; font-size:.83rem; transition:color .2s; }
+    .footer-links a:hover { color:var(--lime); }
+    .copyright { color:#8290a1; font-size:.72rem; }
+    @media (max-width:850px) {
+      .hero { min-height:auto; padding:125px 0 70px; }
+      .hero-grid,.manifesto,.flow-layout { grid-template-columns:1fr; gap:45px; }
+      .hero-art { min-height:410px; }
+      .manifesto-note { margin-top:10px; }
+      .feature-grid { grid-template-columns:repeat(2,1fr); }
+      .chat-visual { justify-self:start; }
+      .feature-head { display:block; }
+      .feature-head .intro { margin-top:15px; }
+    }
+    @media (max-width:560px) {
+      .shell { width:min(100% - 34px,1160px); }
+      .nav-note { display:none; }
+      h1 { font-size:4rem; }
+      .hero-copy { font-size:.98rem; }
+      .hero-art { min-height:365px; transform:scale(.9); margin-inline:-18px; }
+      .orbit { width:350px; height:350px; }
+      .doorbell { width:225px; }
+      .float-one { right:-4px; top:30px; }
+      .float-two { left:-4px; bottom:30px; }
+      section { padding:75px 0; }
+      .feature-grid,.role-grid { grid-template-columns:1fr; }
+      .feature { min-height:220px; }
+      .closing-inner { align-items:flex-start; }
+      .closing-mark { flex-basis:75px; width:75px; height:75px; border-radius:22px; font-size:35px; }
+      .footer-inner { align-items:flex-start; flex-direction:column; }
+      .footer-links { gap:15px 20px; }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="shell nav" aria-label="Navegación principal">
+      <a class="brand" href="#" aria-label="Ding Dong, inicio"><span class="brand-mark">⌁</span> ding dong</a>
+      <span class="nav-note">Una nueva forma de atender la puerta</span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <div class="eyebrow">Timbre digital · v3.2.3</div>
+          <h1>La puerta<br>suena.<br><span>Vos decidís.</span></h1>
+          <p class="hero-copy">Ding Dong transforma el clásico timbre en una conversación simple desde el navegador. Una forma más cómoda de conectar a quienes llegan con quienes están en casa.</p>
+          <div class="hero-foot"><span class="pulse"></span> Sin instalar nada para quien visita</div>
+        </div>
+        <div class="hero-art" aria-label="Ilustración de un timbre digital">
+          <div class="orbit"></div>
+          <div class="float-card float-one"><small><span class="float-icon">●</span> Visitante</small><strong>Hay alguien en la puerta</strong></div>
+          <div class="float-card float-two"><small><span class="float-icon">✳</span> Mensaje recibido</small><strong>Hola, vengo a dejar un paquete</strong></div>
+          <div class="doorbell">
+            <div class="doorbell-top"><span>DING DONG</span><span class="lens"></span></div>
+            <div class="screen">
+              <div class="screen-label">Sistema de acceso</div>
+              <div class="screen-name">Hola, ¿quién llegó?</div>
+              <div class="screen-status">Conectado</div>
+            </div>
+            <div class="bell-button">⌁</div>
+            <div class="bell-caption">TOCÁ PARA COMUNICARTE</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true"><div class="shell ticker-track"><span>Un timbre, muchas posibilidades</span><span>Comunicación directa</span><span>Desde cualquier navegador</span></div></div>
+
+    <section>
+      <div class="shell manifesto">
+        <div>
+          <div class="section-kicker">La idea detrás de Ding Dong</div>
+          <h2>Atender la puerta, sin estar al lado de la puerta.</h2>
+        </div>
+        <div>
+          <p class="intro">A veces estás trabajando, cocinando o simplemente lejos de la entrada. Ding Dong lleva el timbre a tu teléfono o computadora para que puedas saber quién llegó y responder cuando estés disponible.</p>
+          <div class="manifesto-note">No es una videovigilancia ni un portero físico: es una herramienta de <strong>comunicación entre visitantes y residentes</strong>, pensada para que el primer contacto sea fácil y ordenado.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="shell">
+        <div class="feature-head">
+          <div><div class="section-kicker">Lo que hace</div><h2>Pequeños detalles.<br>Una gran diferencia.</h2></div>
+          <p class="intro">Cada parte cumple una función concreta: desde el primer mensaje hasta el seguimiento de las llamadas recibidas.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature"><div class="feature-no">01 / VISITANTES</div><div class="feature-icon">↗</div><h3>Llamar sin registrarse</h3><p>Quien llega elige a quién llamar, escribe su nombre y deja un mensaje inicial. Todo desde el navegador.</p></article>
+          <article class="feature"><div class="feature-no">02 / DISTRIBUCIÓN</div><div class="feature-icon">◎</div><h3>Alguien disponible</h3><p>Si no sabe a quién contactar, el visitante puede llamar a los residentes que figuren disponibles.</p></article>
+          <article class="feature"><div class="feature-no">03 / CONVERSACIÓN</div><div class="feature-icon">☏</div><h3>Chat en el momento</h3><p>Cuando un residente responde, ambos pueden intercambiar mensajes para coordinar la visita.</p></article>
+          <article class="feature"><div class="feature-no">04 / AVISOS</div><div class="feature-icon">♢</div><h3>Notificaciones push</h3><p>Los residentes pueden recibir avisos en sus dispositivos para enterarse de nuevas llamadas.</p></article>
+          <article class="feature"><div class="feature-no">05 / ORGANIZACIÓN</div><div class="feature-icon">▤</div><h3>Historial de llamadas</h3><p>Filtros, detalle de conversaciones y favoritos para consultar llamadas anteriores con facilidad.</p></article>
+          <article class="feature"><div class="feature-no">06 / GESTIÓN</div><div class="feature-icon">⚙</div><h3>Administración simple</h3><p>Un panel permite crear, editar o deshabilitar residentes y gestionar sus imágenes de perfil.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="flow">
+      <div class="shell flow-layout">
+        <div>
+          <div class="section-kicker">Así funciona</div>
+          <h2>De un toque a una conversación.</h2>
+          <p class="intro">El recorrido es intencionalmente simple. No hay que aprender una aplicación nueva para tocar el timbre.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="step-num">01</div><div><h3>El visitante inicia el contacto</h3><p>Abre la página pública, elige un residente o la opción “Alguien disponible” y envía su mensaje.</p></div></div>
+          <div class="step"><div class="step-num">02</div><div><h3>El residente recibe el aviso</h3><p>La llamada aparece en su panel y, si configuró las notificaciones, también puede recibir un aviso en el dispositivo.</p></div></div>
+          <div class="step"><div class="step-num">03</div><div><h3>Se abre el chat</h3><p>El residente responde y la conversación continúa mediante mensajes, sin necesidad de compartir datos de contacto.</p></div></div>
+          <div class="step"><div class="step-num">04</div><div><h3>Queda un registro</h3><p>La llamada pasa al historial para que el residente pueda consultarla, marcarla como favorita o eliminarla.</p></div></div>
+        </div>
+        <div class="chat-visual" aria-label="Ejemplo ilustrativo de conversación">
+          <div class="chat-head"><div class="avatar">D</div><div><strong>Conversación de visita</strong><small>Ejemplo ilustrativo</small></div></div>
+          <div class="bubble visitor">¡Hola! Estoy en la entrada. Traigo un paquete.</div>
+          <div class="chat-time">Visitante · 10:42</div>
+          <div class="bubble resident">¡Hola! Ya te abro, muchas gracias.</div>
+          <div class="chat-time right">Residente · 10:43</div>
+          <div class="bubble visitor">Perfecto, espero aquí.</div>
+          <div class="chat-time">Visitante · 10:43</div>
+          <div class="typing"><i></i><i></i><i></i> Una conversación sencilla, sin vueltas.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="roles">
+      <div class="shell">
+        <div class="section-kicker">Diseñado para cada persona</div>
+        <h2>Tres roles.<br>Una misma experiencia.</h2>
+        <p class="intro">Ding Dong organiza el acceso según lo que necesita hacer cada persona, manteniendo el recorrido claro y directo.</p>
+        <div class="role-grid">
+          <article class="role"><div class="role-label">01 — Desde la entrada</div><h3>Visitantes</h3><p>No necesitan cuenta ni instalar una app. Solo abrir el sitio, elegir a quién llamar y enviar un mensaje.</p></article>
+          <article class="role"><div class="role-label">02 — Desde cualquier lugar</div><h3>Residentes</h3><p>Ingresan a su panel, atienden llamadas, conversan, reciben notificaciones y revisan el historial.</p></article>
+          <article class="role"><div class="role-label">03 — Gestión del sistema</div><h3>Administradores</h3><p>Gestionan las cuentas de residentes y mantienen organizada la información básica del entorno.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="shell closing-inner">
+        <div><div class="section-kicker">Ding Dong · versión 3.2.3</div><h2>La tecnología también puede hacer más simple lo cotidiano.</h2></div>
+        <div class="closing-mark" aria-hidden="true">⌁</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <div><div class="footer-brand">ding dong <span style="color:var(--orange)">✳</span></div><div class="copyright">Un proyecto independiente · v3.2.3</div></div>
+      <nav class="footer-links" aria-label="Enlaces externos">
+        <a href="https://mlperalta.dev.ar/" target="_blank" rel="noopener noreferrer">🌐 Portfolio</a>
+        <a href="https://lalita.dev.ar/" target="_blank" rel="noopener noreferrer">👥 Comunidad</a>
+        <a href="https://mlperalta.dev.ar/colabora/" target="_blank" rel="noopener noreferrer">🤝 Colaboraciones</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
