@@ -350,7 +350,7 @@
   <script>
     (() => {
       // Reemplazá esta URL por la URL pública de tu Cloudflare Worker.
-      const API_ENDPOINT = "https://REEMPLAZAR-POR-TU-WORKER.workers.dev";
+      const API_ENDPOINT = "https://ding-dong-contact.dingdongapp-dev.workers.dev/";
       const form = document.getElementById("request-form");
       const status = document.getElementById("form-status");
       const submitButton = form.querySelector('button[type="submit"]');
@@ -361,7 +361,7 @@
         event.preventDefault();
         status.className = "form-status";
         status.textContent = "";
-        if (API_ENDPOINT.includes("REEMPLAZAR-POR-TU-WORKER")) {
+        if (API_ENDPOINT.includes("ding-dong-contact.dingdongapp-dev")) {
           status.classList.add("error");
           status.textContent = "El formulario todavía no está conectado. Volvé a intentarlo más adelante.";
           return;
