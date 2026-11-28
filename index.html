@@ -128,7 +128,35 @@
     .footer-links a { color:#c1cad5; text-decoration:none; font-size:.83rem; transition:color .2s; }
     .footer-links a:hover { color:var(--lime); }
     .copyright { color:#8290a1; font-size:.72rem; }
+
+    .request-section { background: var(--white); }
+    .request-layout { display:grid; grid-template-columns:.85fr 1.15fr; gap:70px; align-items:start; }
+    .request-aside { position:sticky; top:30px; }
+    .request-aside .intro { max-width:420px; }
+    .request-note { margin-top:28px; padding:18px 20px; border-radius:14px; background:#f1eee7; color:#657080; font-size:.84rem; line-height:1.65; }
+    .request-note strong { color:var(--ink); }
+    .request-form { padding:30px; background:#f2f0e9; border:1px solid #e4e0d7; border-radius:22px; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:17px; }
+    .field { display:flex; flex-direction:column; gap:8px; margin-bottom:17px; }
+    .field.full { grid-column:1 / -1; }
+    .field label { color:#354257; font-size:.78rem; font-weight:800; }
+    .field input,.field select,.field textarea { width:100%; border:1px solid #d6d3ca; border-radius:10px; padding:13px 14px; background:#fffefa; color:var(--ink); font:inherit; font-size:.9rem; outline:none; }
+    .field textarea { min-height:115px; resize:vertical; }
+    .field input:focus,.field select:focus,.field textarea:focus { border-color:#e9785b; box-shadow:0 0 0 3px rgba(255,121,88,.13); }
+    .field input::placeholder,.field textarea::placeholder { color:#9aa2ac; }
+    .submit-row { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-top:5px; }
+    .submit-button { border:0; border-radius:999px; padding:14px 21px; background:var(--night); color:white; font:inherit; font-size:.86rem; font-weight:850; cursor:pointer; }
+    .submit-button:hover { transform:translateY(-2px); background:#263b56; }
+    .submit-button:disabled { opacity:.6; cursor:wait; transform:none; }
+    .form-status { min-height:1.4em; color:#596779; font-size:.82rem; line-height:1.5; }
+    .form-status.success { color:#23764e; }
+    .form-status.error { color:#b44435; }
+    .privacy-hint { margin:15px 0 0; color:#818a95; font-size:.72rem; line-height:1.55; }
+    .hp-field { position:absolute !important; left:-10000px !important; width:1px !important; height:1px !important; overflow:hidden !important; }
+
     @media (max-width:850px) {
+      .request-layout { grid-template-columns:1fr; gap:35px; }
+      .request-aside { position:static; }
       .hero { min-height:auto; padding:125px 0 70px; }
       .hero-grid,.manifesto,.flow-layout { grid-template-columns:1fr; gap:45px; }
       .hero-art { min-height:410px; }
@@ -150,6 +178,9 @@
       .float-two { left:-4px; bottom:30px; }
       section { padding:75px 0; }
       .feature-grid,.role-grid { grid-template-columns:1fr; }
+      .request-form { padding:21px; }
+      .form-grid { grid-template-columns:1fr; gap:0; }
+      .field.full { grid-column:auto; }
       .feature { min-height:220px; }
       .closing-inner { align-items:flex-start; }
       .closing-mark { flex-basis:75px; width:75px; height:75px; border-radius:22px; font-size:35px; }
@@ -171,7 +202,7 @@
     <section class="hero">
       <div class="shell hero-grid">
         <div>
-          <div class="eyebrow">Timbre digital · v3.2.3</div>
+          <div class="eyebrow">Timbre digital · comunicación simple</div>
           <h1>La puerta<br>suena.<br><span>Vos decidís.</span></h1>
           <p class="hero-copy">Ding Dong transforma el clásico timbre en una conversación simple desde el navegador. Una forma más cómoda de conectar a quienes llegan con quienes están en casa.</p>
           <div class="hero-foot"><span class="pulse"></span> Sin instalar nada para quien visita</div>
@@ -265,9 +296,41 @@
       </div>
     </section>
 
+
+    <section class="request-section" id="solicitar">
+      <div class="shell request-layout">
+        <div class="request-aside">
+          <div class="section-kicker">Hablemos de Ding Dong</div>
+          <h2>¿Te gustaría implementarlo?</h2>
+          <p class="intro">Contame un poco qué necesitás. Podés solicitar información, consultar por el acceso al proyecto o proponer una colaboración.</p>
+          <div class="request-note"><strong>¿Qué pasa después?</strong><br>Tu solicitud llega directamente a mi Telegram. Voy a poder leerla y contactarte por el correo que dejes en el formulario.</div>
+        </div>
+        <form class="request-form" id="request-form">
+          <div class="form-grid">
+            <div class="field"><label for="request-name">Tu nombre *</label><input id="request-name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="¿Cómo te llamás?" required></div>
+            <div class="field"><label for="request-email">Correo electrónico *</label><input id="request-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="nombre@correo.com" required></div>
+            <div class="field full"><label for="request-type">¿En qué estás interesado? *</label>
+              <select id="request-type" name="requestType" required>
+                <option value="" selected disabled>Seleccioná una opción</option>
+                <option value="Quiero conocer Ding Dong">Quiero conocer Ding Dong</option>
+                <option value="Quiero solicitar acceso">Quiero solicitar acceso</option>
+                <option value="Consulta técnica o funcional">Consulta técnica o funcional</option>
+                <option value="Propuesta de colaboración">Propuesta de colaboración</option>
+              </select>
+            </div>
+            <div class="field full"><label for="request-message">Mensaje <span style="font-weight:500;color:#818a95">(opcional)</span></label><textarea id="request-message" name="message" maxlength="1500" placeholder="Contame brevemente qué tenés en mente..."></textarea></div>
+          </div>
+          <div class="hp-field" aria-hidden="true"><label for="request-website">No completar este campo</label><input id="request-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <input type="hidden" name="formStartedAt" id="form-started-at">
+          <div class="submit-row"><button class="submit-button" type="submit">Enviar solicitud <span aria-hidden="true">↗</span></button><div class="form-status" id="form-status" role="status" aria-live="polite"></div></div>
+          <p class="privacy-hint">Usaremos tu correo únicamente para responder esta solicitud. No se publicará en la web.</p>
+        </form>
+      </div>
+    </section>
+
     <section class="closing">
       <div class="shell closing-inner">
-        <div><div class="section-kicker">Ding Dong · versión 3.2.3</div><h2>La tecnología también puede hacer más simple lo cotidiano.</h2></div>
+        <div><div class="section-kicker">Ding Dong · comunicación que conecta</div><h2>La tecnología también puede hacer más simple lo cotidiano.</h2></div>
         <div class="closing-mark" aria-hidden="true">⌁</div>
       </div>
     </section>
@@ -275,7 +338,7 @@
 
   <footer>
     <div class="shell footer-inner">
-      <div><div class="footer-brand">ding dong <span style="color:var(--orange)">✳</span></div><div class="copyright">Un proyecto independiente · v3.2.3</div></div>
+      <div><div class="footer-brand">ding dong <span style="color:var(--orange)">✳</span></div><div class="copyright">Un proyecto independiente</div></div>
       <nav class="footer-links" aria-label="Enlaces externos">
         <a href="https://mlperalta.dev.ar/" target="_blank" rel="noopener noreferrer">🌐 Portfolio</a>
         <a href="https://lalita.dev.ar/" target="_blank" rel="noopener noreferrer">👥 Comunidad</a>
@@ -283,5 +346,50 @@
       </nav>
     </div>
   </footer>
+
+  <script>
+    (() => {
+      // Reemplazá esta URL por la URL pública de tu Cloudflare Worker.
+      const API_ENDPOINT = "https://REEMPLAZAR-POR-TU-WORKER.workers.dev";
+      const form = document.getElementById("request-form");
+      const status = document.getElementById("form-status");
+      const submitButton = form.querySelector('button[type="submit"]');
+      const startedAt = document.getElementById("form-started-at");
+      startedAt.value = String(Date.now());
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        status.className = "form-status";
+        status.textContent = "";
+        if (API_ENDPOINT.includes("REEMPLAZAR-POR-TU-WORKER")) {
+          status.classList.add("error");
+          status.textContent = "El formulario todavía no está conectado. Volvé a intentarlo más adelante.";
+          return;
+        }
+        const payload = Object.fromEntries(new FormData(form).entries());
+        submitButton.disabled = true;
+        submitButton.textContent = "Enviando…";
+        try {
+          const response = await fetch(API_ENDPOINT, {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok || !result.ok) throw new Error(result.error || "No pudimos enviar tu solicitud.");
+          form.reset();
+          startedAt.value = String(Date.now());
+          status.classList.add("success");
+          status.textContent = "¡Solicitud enviada! Gracias por tu interés. Me pondré en contacto con vos.";
+        } catch (error) {
+          status.classList.add("error");
+          status.textContent = error.message || "Ocurrió un error. Probá nuevamente en unos minutos.";
+        } finally {
+          submitButton.disabled = false;
+          submitButton.innerHTML = 'Enviar solicitud <span aria-hidden="true">↗</span>';
+        }
+      });
+    })();
+  </script>
+
 </body>
 </html>

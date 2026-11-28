@@ -1,0 +1,6 @@
+name = "ding-dong-contact"
+main = "src/index.js"
+compatibility_date = "2026-11-28"
+
+[vars]
+ALLOWED_ORIGIN = "https://TU-USUARIO.github.io"
